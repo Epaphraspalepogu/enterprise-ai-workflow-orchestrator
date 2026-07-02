@@ -1,0 +1,7 @@
+name: nightly-workflow-run
+schedule: "0 2 * * *"
+workflowId: invoice-processing-v1
+inputRef: s3://example/invoice-batch.json
+retryPolicy:
+  maxAttempts: 2
+  backoffSeconds: 30

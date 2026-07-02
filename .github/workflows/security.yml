@@ -1,0 +1,24 @@
+name: Security
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  scans:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy filesystem scan
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: HIGH,CRITICAL
+      - name: Dependency audit (frontend)
+        run: |
+          cd web/ai-studio
+          npm audit --audit-level=high || true
+      - name: Dependency audit (maven)
+        run: mvn -DskipTests org.owasp:dependency-check-maven:check || true

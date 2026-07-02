@@ -1,0 +1,13 @@
+{{- if .Values.rollout.blueGreen.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "orchestrator-platform.fullname" . }}-api-platform-active
+spec:
+  selector:
+    app.kubernetes.io/name: api-platform
+    release-color: blue
+  ports:
+    - port: {{ .Values.service.apiPlatform.port }}
+      targetPort: 8080
+{{- end }}

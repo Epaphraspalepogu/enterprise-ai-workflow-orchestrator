@@ -1,0 +1,7 @@
+{
+  "agentId": "policy-aware-agent-v1",
+  "name": "Policy Aware Agent",
+  "modelPolicy": { "tier": "safe", "maxLatencyMs": 1500 },
+  "guardrails": ["policy_check_required", "pii_redaction"],
+  "behavior": "Responds only when policy decision is allow or require_approval has been satisfied."
+}

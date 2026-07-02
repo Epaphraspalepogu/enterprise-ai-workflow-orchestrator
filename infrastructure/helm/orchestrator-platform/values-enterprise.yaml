@@ -1,0 +1,11 @@
+replicaCount:
+  aiStudio: 2
+  apiPlatform: 4
+
+rollout:
+  strategy: blueGreen
+  blueGreen:
+    enabled: true
+
+featureFlags:
+  policyEnforcement: true

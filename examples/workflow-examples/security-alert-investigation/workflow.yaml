@@ -1,0 +1,20 @@
+id: security-alert-investigation-v1
+name: Security Alert Investigation
+version: 1.0.0
+trigger:
+  type: event
+  topic: security.alert.raised.v1
+steps:
+  - id: enrich
+    type: toolTask
+    toolRef: siem-enrichment
+  - id: analyze
+    type: agentTask
+    agentRef: secops-agent-v1
+  - id: policy
+    type: policyTask
+  - id: escalate
+    type: toolTask
+    toolRef: pagerduty-create
+output:
+  schema: security_investigation_result_v1

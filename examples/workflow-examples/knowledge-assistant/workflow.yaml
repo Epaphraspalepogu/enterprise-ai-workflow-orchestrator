@@ -1,0 +1,18 @@
+id: knowledge-assistant-v1
+name: Knowledge Assistant
+version: 1.0.0
+trigger:
+  type: api
+steps:
+  - id: retrieve
+    type: knowledgeTask
+    sourceRef: enterprise-kb
+  - id: compose
+    type: promptTask
+    promptRef: grounded-answer-v1
+  - id: policy
+    type: policyTask
+  - id: respond
+    type: apiResponseTask
+output:
+  schema: knowledge_assistant_result_v1

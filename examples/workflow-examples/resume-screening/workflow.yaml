@@ -1,0 +1,19 @@
+id: resume-screening-v1
+name: Resume Screening
+version: 1.0.0
+trigger:
+  type: api
+steps:
+  - id: parse
+    type: promptTask
+    promptRef: cv-structured-parse-v1
+  - id: score
+    type: agentTask
+    agentRef: screening-agent-v1
+  - id: policy
+    type: policyTask
+  - id: shortlist
+    type: toolTask
+    toolRef: ats-shortlist-write
+output:
+  schema: resume_screening_result_v1

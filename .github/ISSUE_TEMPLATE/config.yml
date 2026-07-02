@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Reporting
+    url: https://github.com/example/orchestrator/security/policy
+    about: Please use the private disclosure channel for vulnerabilities.
+  - name: Support and Questions
+    url: https://github.com/example/orchestrator/discussions
+    about: Ask usage and setup questions in Discussions.

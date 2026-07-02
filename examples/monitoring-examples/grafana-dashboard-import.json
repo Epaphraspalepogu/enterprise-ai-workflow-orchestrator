@@ -1,0 +1,7 @@
+{
+  "dashboardTitle": "Workflow Operations",
+  "panels": [
+    { "name": "Workflow Throughput", "query": "sum(rate(workflow_executions_total[1m]))" },
+    { "name": "Execution Failure Ratio", "query": "sum(rate(workflow_executions_failed_total[5m])) / sum(rate(workflow_executions_total[5m]))" }
+  ]
+}

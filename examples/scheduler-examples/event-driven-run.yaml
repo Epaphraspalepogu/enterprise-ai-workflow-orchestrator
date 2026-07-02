@@ -1,0 +1,8 @@
+name: ticket-escalation-trigger
+trigger:
+  type: kafka
+  topic: support.ticket.escalated.v1
+workflowId: customer-support-automation-v1
+mapping:
+  ticketId: $.payload.ticketId
+  severity: $.payload.severity

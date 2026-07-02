@@ -1,0 +1,5 @@
+platform:
+  service-name: foundation
+  active-profile: local
+  config-loading-strategy: ENVIRONMENT_VARIABLES_FIRST
+  feature-flags: {}

@@ -1,0 +1,20 @@
+id: code-review-assistant-v1
+name: Code Review Assistant
+version: 1.0.0
+trigger:
+  type: event
+  topic: scm.pull_request.opened.v1
+steps:
+  - id: diff
+    type: toolTask
+    toolRef: scm-diff-read
+  - id: analyze
+    type: agentTask
+    agentRef: code-review-agent-v1
+  - id: policy
+    type: policyTask
+  - id: comment
+    type: toolTask
+    toolRef: scm-pr-comment
+output:
+  schema: code_review_assistant_result_v1

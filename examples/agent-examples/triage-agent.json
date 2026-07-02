@@ -1,0 +1,8 @@
+{
+  "agentId": "triage-agent-v1",
+  "name": "Triage Agent",
+  "modelPolicy": { "tier": "balanced", "maxLatencyMs": 1200 },
+  "inputSchema": "task_request_v1",
+  "outputSchema": "triage_result_v1",
+  "behavior": "Classify urgency and route to owner queues."
+}

@@ -1,0 +1,6 @@
+{
+  "query": "Summarize policy exceptions from the last 30 days",
+  "workspaceId": "demo-workspace",
+  "projectId": "risk-ops",
+  "topK": 5
+}

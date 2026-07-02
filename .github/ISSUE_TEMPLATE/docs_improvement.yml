@@ -1,0 +1,21 @@
+name: Documentation Improvement
+description: Suggest updates for docs
+labels: ["kind/docs", "status/needs-triage"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Document
+      placeholder: docs/...
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: Issue Description
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested Improvement

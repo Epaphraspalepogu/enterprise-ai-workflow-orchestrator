@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+
+rule_files:
+  - alert-rules.yml
+
+scrape_configs:
+  - job_name: api-platform
+    static_configs:
+      - targets: ["api-platform:8080"]
+    metrics_path: /actuator/prometheus
+
+  - job_name: workflow-engine
+    static_configs:
+      - targets: ["workflow-execution-engine:8080"]
+    metrics_path: /actuator/prometheus
+
+  - job_name: registry-platform
+    static_configs:
+      - targets: ["registry-platform:8080"]
+    metrics_path: /actuator/prometheus

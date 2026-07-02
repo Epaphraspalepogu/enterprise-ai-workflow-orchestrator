@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: orchestration-server
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+
+orchestrator:
+  environment: ${ORCHESTRATOR_ENV:local}
+  allowed-origins:
+    - ${ORCHESTRATOR_ALLOWED_ORIGIN:http://localhost:5173}
+
+platform:
+  service-name: orchestration-server
+  active-profile: ${SPRING_PROFILES_ACTIVE:local}
+  config-loading-strategy: ENVIRONMENT_VARIABLES_FIRST
+  feature-flags: {}
+
+logging:
+  level:
+    root: INFO
+    com.orchestrator: INFO

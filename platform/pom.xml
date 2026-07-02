@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.orchestrator</groupId>
+        <artifactId>ai-workflow-orchestrator</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>platform</artifactId>
+    <packaging>pom</packaging>
+    <name>Platform Foundation</name>
+
+    <modules>
+        <module>common</module>
+        <module>core-domain</module>
+        <module>workflow-definition-service</module>
+        <module>workflow-execution-engine</module>
+        <module>distributed-execution</module>
+        <module>api-platform</module>
+        <module>agent-runtime</module>
+        <module>tool-runtime</module>
+        <module>knowledge-memory-runtime</module>
+        <module>prompt-runtime</module>
+        <module>registry-platform</module>
+        <module>config</module>
+        <module>telemetry</module>
+        <module>errors</module>
+        <module>domain-base</module>
+        <module>shared-interfaces</module>
+        <module>events</module>
+        <module>security-abstractions</module>
+        <module>persistence</module>
+        <module>api-foundation</module>
+        <module>testing-kit</module>
+    </modules>
+</project>

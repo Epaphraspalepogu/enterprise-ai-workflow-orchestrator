@@ -1,0 +1,3 @@
+output: table
+only-fixed: false
+fail-on-severity: high

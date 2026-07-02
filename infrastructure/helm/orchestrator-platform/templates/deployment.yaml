@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "orchestrator-platform.fullname" . }}-api-platform
+spec:
+  replicas: {{ .Values.replicaCount.apiPlatform }}
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: api-platform
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: api-platform
+    spec:
+      containers:
+        - name: api-platform
+          image: {{ .Values.images.apiPlatform }}
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: {{ include "orchestrator-platform.fullname" . }}-config
+            - secretRef:
+                name: {{ include "orchestrator-platform.fullname" . }}-secret
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+          resources:
+{{ toYaml .Values.resources.apiPlatform | indent 12 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "orchestrator-platform.fullname" . }}-ai-studio
+spec:
+  replicas: {{ .Values.replicaCount.aiStudio }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ai-studio
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ai-studio
+    spec:
+      containers:
+        - name: ai-studio
+          image: {{ .Values.images.aiStudio }}
+          ports:
+            - containerPort: 80
+          resources:
+{{ toYaml .Values.resources.aiStudio | indent 12 }}

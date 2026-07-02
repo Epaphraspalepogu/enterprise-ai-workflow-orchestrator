@@ -1,0 +1,21 @@
+id: incident-root-cause-analysis-v1
+name: Incident Root Cause Analysis
+version: 1.0.0
+trigger:
+  type: event
+  topic: incidents.opened.v1
+steps:
+  - id: collect
+    type: toolTask
+    toolRef: observability-query
+  - id: correlate
+    type: agentTask
+    agentRef: root-cause-agent-v1
+  - id: hypothesis
+    type: promptTask
+    promptRef: rca-hypothesis-v1
+  - id: publish
+    type: toolTask
+    toolRef: incident-timeline-write
+output:
+  schema: incident_rca_result_v1

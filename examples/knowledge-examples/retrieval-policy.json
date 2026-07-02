@@ -1,0 +1,9 @@
+{
+  "policyId": "knowledge-default-v1",
+  "topK": 5,
+  "minScore": 0.72,
+  "filters": {
+    "classification": "internal",
+    "tenantIdRequired": true
+  }
+}

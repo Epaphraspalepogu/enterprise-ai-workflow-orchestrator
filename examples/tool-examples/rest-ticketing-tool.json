@@ -1,0 +1,7 @@
+{
+  "toolId": "ticketing-rest-v1",
+  "type": "rest",
+  "endpoint": "https://ticketing.example.local/api/tickets",
+  "auth": "secretRef:TICKETING_API_TOKEN",
+  "retryPolicy": { "maxAttempts": 3, "backoff": "exponential" }
+}

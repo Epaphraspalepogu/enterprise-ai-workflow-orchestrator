@@ -1,0 +1,20 @@
+id: hotel-content-validation-v1
+name: Hotel Content Validation
+version: 1.0.0
+trigger:
+  type: api
+steps:
+  - id: ingest
+    type: toolTask
+    toolRef: cms-read
+  - id: validate
+    type: promptTask
+    promptRef: hospitality-content-check-v1
+  - id: score
+    type: agentTask
+    agentRef: brand-compliance-agent-v1
+  - id: publish
+    type: toolTask
+    toolRef: cms-approve-or-reject
+output:
+  schema: hotel_content_validation_result_v1

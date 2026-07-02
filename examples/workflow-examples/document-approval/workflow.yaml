@@ -1,0 +1,18 @@
+id: document-approval-v1
+name: Document Approval
+version: 1.0.0
+trigger:
+  type: api
+steps:
+  - id: classify
+    type: promptTask
+    promptRef: document-classify-v1
+  - id: policy
+    type: policyTask
+  - id: approval
+    type: approvalTask
+  - id: notify
+    type: toolTask
+    toolRef: notification-send
+output:
+  schema: document_approval_result_v1

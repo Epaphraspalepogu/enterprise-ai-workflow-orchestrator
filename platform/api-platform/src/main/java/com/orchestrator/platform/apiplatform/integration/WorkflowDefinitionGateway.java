@@ -1,0 +1,9 @@
+package com.orchestrator.platform.apiplatform.integration;
+
+import com.orchestrator.platform.workflowdefinition.usecase.WorkflowCatalogUseCase;
+import com.orchestrator.platform.workflowdefinition.usecase.WorkflowLifecycleUseCase;
+import com.orchestrator.platform.workflowdefinition.usecase.WorkflowStructureUseCase;
+import com.orchestrator.platform.workflowdefinition.usecase.WorkflowVersionUseCase;
+
+public interface WorkflowDefinitionGateway extends WorkflowLifecycleUseCase, WorkflowVersionUseCase, WorkflowStructureUseCase, WorkflowCatalogUseCase {
+}

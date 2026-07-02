@@ -1,0 +1,22 @@
+replicaCount:
+  aiStudio: 3
+  apiPlatform: 6
+
+autoscaling:
+  enabled: true
+  minReplicas: 6
+  maxReplicas: 20
+
+rollout:
+  strategy: canary
+  canary:
+    enabled: true
+    weight: 20
+
+ingress:
+  enabled: true
+  hosts:
+    - host: studio.prod.orchestrator.company
+      paths: ["/"]
+    - host: api.prod.orchestrator.company
+      paths: ["/"]

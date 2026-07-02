@@ -1,0 +1,18 @@
+# Global ownership
+* @orchestrator-platform/maintainers
+
+# Platform modules
+/platform/ @orchestrator-platform/platform-maintainers
+
+# Web application
+/web/ @orchestrator-platform/web-maintainers
+
+# Infrastructure
+/infrastructure/ @orchestrator-platform/infra-maintainers
+
+# Documentation
+/docs/ @orchestrator-platform/docs-maintainers
+
+# Examples and SDK
+/examples/ @orchestrator-platform/devrel-maintainers
+/sdk/ @orchestrator-platform/devrel-maintainers

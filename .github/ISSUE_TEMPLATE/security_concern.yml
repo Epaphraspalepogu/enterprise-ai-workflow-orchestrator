@@ -1,0 +1,23 @@
+name: Security Concern
+description: Non-sensitive security concern for public tracking
+labels: ["kind/security", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not disclose exploitable details. For private disclosure, use SECURITY.md.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Potential Impact
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Suggested Mitigation

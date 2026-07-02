@@ -1,0 +1,19 @@
+id: contract-review-v1
+name: Contract Review
+version: 1.0.0
+trigger:
+  type: api
+steps:
+  - id: ingest
+    type: toolTask
+    toolRef: doc-storage-read
+  - id: extract
+    type: promptTask
+    promptRef: legal-clause-extract-v1
+  - id: risk
+    type: agentTask
+    agentRef: legal-risk-agent-v1
+  - id: approval
+    type: approvalTask
+output:
+  schema: contract_review_result_v1

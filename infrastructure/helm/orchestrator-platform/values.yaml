@@ -1,0 +1,71 @@
+global:
+  namespace: orchestrator-platform
+  imagePullSecrets: []
+
+images:
+  aiStudio: ghcr.io/orchestrator/ai-studio:latest
+  apiPlatform: ghcr.io/orchestrator/api-platform:latest
+
+replicaCount:
+  aiStudio: 2
+  apiPlatform: 3
+
+service:
+  aiStudio: { type: ClusterIP, port: 80 }
+  apiPlatform: { type: ClusterIP, port: 8080 }
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: studio.orchestrator.local
+      paths: ["/"]
+    - host: api.orchestrator.local
+      paths: ["/"]
+  tls:
+    enabled: true
+    secretName: orchestrator-tls
+
+resources:
+  aiStudio:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { cpu: 400m, memory: 512Mi }
+  apiPlatform:
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { cpu: "1", memory: 1Gi }
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 12
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  minAvailable: 2
+
+rollout:
+  strategy: rolling
+  blueGreen:
+    enabled: false
+  canary:
+    enabled: false
+    weight: 10
+
+featureFlags:
+  monitoring: true
+  tracing: true
+  policyEnforcement: true
+
+config:
+  SPRING_PROFILES_ACTIVE: production
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+
+secrets:
+  DB_USER: orchestrator
+  DB_PASSWORD: change-me
+
+dependencies:
+  postgresql:
+    enabled: true
+  redis:
+    enabled: true

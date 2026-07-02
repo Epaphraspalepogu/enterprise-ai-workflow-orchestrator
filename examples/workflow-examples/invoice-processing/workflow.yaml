@@ -1,0 +1,23 @@
+id: invoice-processing-v1
+name: Invoice Processing
+version: 1.0.0
+trigger:
+  type: api
+steps:
+  - id: ingest
+    type: toolTask
+    toolRef: storage-fetch
+  - id: extract
+    type: promptTask
+    promptRef: structured-extraction-v1
+  - id: validate
+    type: ruleTask
+    ruleset: invoice-validation-rules
+  - id: approve
+    type: approvalTask
+    requiredWhen: amount > 10000
+  - id: post
+    type: toolTask
+    toolRef: erp-post-invoice
+output:
+  schema: invoice_processing_result_v1

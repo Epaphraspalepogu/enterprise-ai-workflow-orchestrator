@@ -1,0 +1,21 @@
+id: customer-support-automation-v1
+name: Customer Support Automation
+version: 1.0.0
+trigger:
+  type: event
+  topic: support.ticket.created.v1
+steps:
+  - id: classify
+    type: agentTask
+    agentRef: triage-agent-v1
+  - id: retrieve
+    type: knowledgeTask
+    sourceRef: support-kb
+  - id: draft
+    type: promptTask
+    promptRef: support-response-v1
+  - id: send
+    type: toolTask
+    toolRef: crm-reply
+output:
+  schema: support_automation_result_v1

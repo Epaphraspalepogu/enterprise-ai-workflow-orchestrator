@@ -1,0 +1,9 @@
+replicaCount:
+  apiPlatform: 1
+  aiStudio: 1
+
+autoscaling:
+  enabled: false
+
+ingress:
+  enabled: false

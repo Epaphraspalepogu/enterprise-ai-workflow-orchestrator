@@ -1,0 +1,19 @@
+{
+  "title": "Token and Cost Analysis",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Token Usage",
+      "targets": [{ "expr": "sum(rate(token_usage_total[5m]))" }],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Estimated Cost Per Minute",
+      "targets": [{ "expr": "sum(rate(estimated_cost_usd_total[1m]))" }],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 }
+    }
+  ]
+}

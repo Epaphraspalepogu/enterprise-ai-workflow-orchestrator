@@ -1,0 +1,18 @@
+FROM maven:3.9.9-eclipse-temurin-21 AS build
+
+ARG MODULE_PATH
+WORKDIR /workspace
+COPY pom.xml ./
+COPY platform ./platform
+RUN mvn -pl ${MODULE_PATH} -am -DskipTests package
+
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+ARG MODULE_PATH
+COPY --from=build /workspace/${MODULE_PATH}/target/*.jar /app/service.jar
+RUN addgroup --system orchestrator && adduser --system --ingroup orchestrator orchestrator
+USER orchestrator
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD wget -qO- http://localhost:8080/actuator/health || exit 1
+ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75", "-jar", "/app/service.jar"]

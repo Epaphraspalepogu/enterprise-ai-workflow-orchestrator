@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "orchestrator-platform.fullname" . }}-ai-studio
+spec:
+  type: {{ .Values.service.aiStudio.type }}
+  selector:
+    app.kubernetes.io/name: ai-studio
+  ports:
+    - port: {{ .Values.service.aiStudio.port }}
+      targetPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "orchestrator-platform.fullname" . }}-api-platform
+spec:
+  type: {{ .Values.service.apiPlatform.type }}
+  selector:
+    app.kubernetes.io/name: api-platform
+  ports:
+    - port: {{ .Values.service.apiPlatform.port }}
+      targetPort: 8080

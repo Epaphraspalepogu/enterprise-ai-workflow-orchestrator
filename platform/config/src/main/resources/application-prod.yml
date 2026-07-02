@@ -1,0 +1,3 @@
+platform:
+  active-profile: prod
+  service-name: foundation-prod

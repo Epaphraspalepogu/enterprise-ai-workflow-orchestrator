@@ -1,0 +1,7 @@
+{
+  "toolId": "sql-lookup-v1",
+  "type": "sql",
+  "connection": "secretRef:OPS_DB_DSN",
+  "queryTemplate": "SELECT * FROM incidents WHERE incident_id = :incidentId",
+  "timeoutMs": 1500
+}

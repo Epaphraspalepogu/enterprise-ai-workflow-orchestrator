@@ -1,0 +1,16 @@
+apiVersion: v2
+name: orchestrator-platform
+description: Provider-independent Helm chart for AI Workflow Orchestration Platform.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+
+dependencies:
+  - name: postgresql
+    version: 15.5.38
+    repository: https://charts.bitnami.com/bitnami
+    condition: dependencies.postgresql.enabled
+  - name: redis
+    version: 20.0.4
+    repository: https://charts.bitnami.com/bitnami
+    condition: dependencies.redis.enabled

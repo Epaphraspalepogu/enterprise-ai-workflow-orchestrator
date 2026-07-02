@@ -1,0 +1,24 @@
+:root {
+  --studio-font-heading: "Space Grotesk", "Segoe UI", sans-serif;
+  --studio-font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--studio-font-body);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 107, 53, 0.12), transparent 38%),
+    radial-gradient(circle at 85% 85%, rgba(30, 144, 255, 0.12), transparent 45%),
+    linear-gradient(140deg, #f5f8ff, #f4f5f7 55%, #f8f8fb);
+}
