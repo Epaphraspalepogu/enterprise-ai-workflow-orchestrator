@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@v5
       - name: Helm rollback command
         run: |
           echo "helm rollback orchestrator-platform ${{ github.event.inputs.revision }} --namespace orchestrator-platform"
