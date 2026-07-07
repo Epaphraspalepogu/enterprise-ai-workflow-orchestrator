@@ -20,7 +20,7 @@
     <properties>
         <java.version>21</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
-        <spring-boot.version>3.3.2</spring-boot.version>
+        <spring-boot.version>4.1.0</spring-boot.version>
         <spring-boot.run.skip>true</spring-boot.run.skip>
         <junit.version>5.10.2</junit.version>
         <testcontainers.version>1.20.1</testcontainers.version>
